@@ -1,0 +1,26 @@
+{% include "base.html" %}
+
+<div class="text-gray-300 text-2xl font-bold text-center mt-20">
+   <p class=""> Color Palette Generator</p>
+   <p class="font-thin text-md mt-3">Upload an Image:</p>
+   <form action="{{url_for('index')}}" method="post" enctype="multipart/form-data">
+        <div class="flex justify-evenly mt-20">
+            <input type="file" name="file" id="file" class="font-semibold text-md cursor-pointer border rounded-md w-75 p-1 bg-white border-black text-black" />
+            <button type="submit" class="text-md font-thin cursor-pointer border rounded-md  bg-white text-black border-black px-2 py-1 mr-20 ">Submit</button>
+        </div>
+   </form>
+   <div class="flex justify-center">
+    {% if uploaded_img %}
+        <img src="{{ url_for('static', filename='uploads/' ~ uploaded_img) }}" alt="preview" class="w-50">
+    {% endif %}
+    </div>
+    {% if colors %}
+    <div class="flex justify-center mt-10">
+        {% for c in colors %}
+            <div class="m-2 p-2 font-thin text-sm" style="color: white; background-color: {{c.hex}};">
+                {{c.hex}} ({{c.percent}}%)
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}   
+</div>
